@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <rect width="360" height="360" rx="48" fill="#0d1117"/>
+  <rect x="10" y="10" width="340" height="340" rx="42" fill="none" stroke="#58a6ff" stroke-width="3"/>
+  <ellipse cx="180" cy="180" rx="120" ry="70" fill="#1f6feb" fill-opacity="0.25" stroke="#58a6ff" stroke-width="3"/>
+  <ellipse cx="180" cy="180" rx="70" ry="120" fill="#3fb950" fill-opacity="0.20" stroke="#3fb950" stroke-width="3"/>
+  <line x1="40" y1="180" x2="320" y2="180" stroke="#30363d" stroke-width="2"/>
+  <line x1="180" y1="40" x2="180" y2="320" stroke="#30363d" stroke-width="2"/>
+  <circle cx="180" cy="180" r="7" fill="#e6edf3"/>
+  <circle cx="300" cy="180" r="7" fill="#d29922"/>
+  <circle cx="180" cy="60" r="7" fill="#d29922"/>
+  <text x="180" y="332" fill="#e6edf3" font-family="monospace" font-size="34" font-weight="bold" text-anchor="middle">ARA 352</text>
+</svg>
