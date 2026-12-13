@@ -1,0 +1,40 @@
+#!/bin/sh
+# Lançador do ARA 352 — Geometria Simplética em Pascal.
+# Usa $FPC, ~/fpc/bin/fpc ou fpc no PATH. Compila na 1ª execução.
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$DIR" || exit 1
+if [ -z "${PATH:-}" ]; then
+  PATH="/usr/local/bin:/usr/bin:/bin"
+  export PATH
+fi
+if [ -z "${HOME:-}" ]; then
+  HOME=$(getent passwd "$(id -u)" 2>/dev/null | cut -d: -f6)
+  export HOME
+fi
+AVO=$(dirname -- "$(dirname -- "$DIR")")
+FPC_BIN=""
+FPC_FLAGS=""
+for candidato in "${FPC:-}" "$HOME/fpc/bin/fpc" "$AVO/fpc/bin/fpc"; do
+  if [ -n "$candidato" ] && [ -x "$candidato" ]; then
+    FPC_BIN="$candidato"
+    RAIZ_FPC=$(dirname -- "$(dirname -- "$candidato")")
+    if [ -d "$RAIZ_FPC/lib/fpc/3.2.2/units/x86_64-linux/rtl" ]; then
+      FPC_FLAGS="-Fu$RAIZ_FPC/lib/fpc/3.2.2/units/x86_64-linux/rtl -Fu$RAIZ_FPC/lib/fpc/3.2.2/units/x86_64-linux/*"
+    fi
+    break
+  fi
+done
+if [ -z "$FPC_BIN" ] && command -v fpc >/dev/null 2>&1; then
+  FPC_BIN="fpc"
+fi
+if [ ! -x build/ara352 ]; then
+  if [ -z "$FPC_BIN" ]; then
+    echo "Erro: Free Pascal não encontrado (procurei \$FPC, ~/fpc e PATH)." >&2
+    echo "Instale o FPC 3.2.2 (https://www.freepascal.org/download.html)." >&2
+    exit 1
+  fi
+  mkdir -p build/units
+  # shellcheck disable=SC2086
+  "$FPC_BIN" -Mobjfpc -Sh $FPC_FLAGS -Fusrc -FUbuild/units -obuild/ara352 src/ara352.pas || exit 1
+fi
+exec ./build/ara352 "$@"
